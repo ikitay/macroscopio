@@ -2,6 +2,13 @@
 
 Notable changes to *Exploring Macroeconomics Through Data*.
 
+## 2026-12-22 (README for the portfolio)
+
+### Changed
+- **README rewritten in Spanish** for readers who arrive from the author's
+  portfolio: the teaching problem, the tabs, screenshots (`docs/img/`) and the
+  design decisions, followed by the developer sections.
+
 ## 2026-12-22 (Caso integrador; tab order)
 
 ### Changed
