@@ -2,6 +2,16 @@
 
 Notable changes to *Macroscopio — La macroeconomía en datos*.
 
+## 2026-12-22 (public demo)
+
+### Added
+- **Link to the public demo** at the top of the README
+  (https://ikitay-macroscopio.share.connect.posit.cloud), deployed on Posit
+  Connect Cloud from this repository.
+- The public-content guard allows that exact address (`ADDR_ALLOW` in
+  `scripts/public-guard.sh`) and still blocks every other Netlify or Posit
+  Connect address; tests cover look-alike hosts.
+
 ## 2026-12-22 (Macroscopio)
 
 ### Changed

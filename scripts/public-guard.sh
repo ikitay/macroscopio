@@ -6,7 +6,8 @@
 #   scripts/public-guard.sh range <rev-list>  commits (messages and diffs), e.g. origin/main..HEAD
 #
 # Two layers of patterns:
-#   1. Generic ones, below (e-mail addresses, Netlify / Posit Connect addresses).
+#   1. Generic ones, below (e-mail addresses, Netlify / Posit Connect addresses),
+#      with one allowed address: the app's own demo (ADDR_ALLOW).
 #   2. Private ones, one extended regex per line, in a file that is NEVER
 #      versioned (a list in the repo would leak what it forbids):
 #        $PUBLIC_GUARD_PATTERNS, or else .git/info/private-patterns
@@ -25,6 +26,14 @@ GENERIC_ADDR='[A-Za-z0-9-]+\.netlify\.app|[A-Za-z0-9-]+\.share\.connect\.posit\.
 EMAIL_EXCLUDE=':(exclude)manifest.json'
 # Allowed addresses: GitHub's no-reply and the tool's own
 EMAIL_ALLOW='noreply'
+# The one deployment address that may appear: this app's public demo. Exact host
+# only; the generic pattern still blocks every other Posit Connect address.
+ADDR_ALLOW='(^|[^A-Za-z0-9.-])ikitay-macroscopio\.share\.connect\.posit\.cloud([^A-Za-z0-9.-]|$)'
+
+# Removes the allowed address from each line, so the generic check sees the rest
+drop_allowed() {
+  sed -E "s/$ADDR_ALLOW/\1\2/g"
+}
 
 priv=${PUBLIC_GUARD_PATTERNS:-$(git rev-parse --git-path info/private-patterns 2>/dev/null)}
 # temp file inside .git: /tmp is not always writable (e.g. the sh that ships with Rtools)
@@ -51,7 +60,7 @@ scan() {
   if [ -s "$tmp" ]; then
     hits=$(printf '%s\n' "$out" | grep -aiE -f "$tmp") && { printf '%s\n' "$hits" | sed 's/^/  [private] /'; found=1; }
   fi
-  hits=$(printf '%s\n' "$out" | grep -aiE "$GENERIC_ADDR") && { printf '%s\n' "$hits" | sed 's/^/  [address] /'; found=1; }
+  hits=$(printf '%s\n' "$out" | drop_allowed | grep -aiE "$GENERIC_ADDR") && { printf '%s\n' "$hits" | sed 's/^/  [address] /'; found=1; }
   return $found
 }
 
@@ -68,7 +77,7 @@ scan_messages() {
   if [ -s "$tmp" ]; then
     hits=$(printf '%s\n' "$out" | grep -aiE -f "$tmp") && { printf '%s\n' "$hits" | sed 's/^/  [private, commit message] /'; bad=1; }
   fi
-  hits=$(printf '%s\n' "$out" | grep -aiE "$GENERIC_EMAIL|$GENERIC_ADDR" | grep -aviE "$EMAIL_ALLOW") && { printf '%s\n' "$hits" | sed 's/^/  [commit message] /'; bad=1; }
+  hits=$(printf '%s\n' "$out" | drop_allowed | grep -aiE "$GENERIC_EMAIL|$GENERIC_ADDR" | grep -aviE "$EMAIL_ALLOW") && { printf '%s\n' "$hits" | sed 's/^/  [commit message] /'; bad=1; }
   return $bad
 }
 
