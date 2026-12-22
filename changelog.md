@@ -4,6 +4,11 @@ Notable changes to *Macroscopio — La macroeconomía en datos*.
 
 ## 2026-12-22 (public demo)
 
+### Removed
+- `netlify.toml`: this repo no longer publishes anything to Netlify. The
+  assignment template in `docs/consigna` stays as documentation; a course's
+  real page is published from outside this repo.
+
 ### Added
 - **Link to the public demo** at the top of the README
   (https://ikitay-macroscopio.share.connect.posit.cloud), deployed on Posit

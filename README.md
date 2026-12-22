@@ -101,9 +101,9 @@ valores.
 
 `docs/consigna/index.html` es una plantilla genérica de la página que acompaña a la app en un trabajo grupal: la
 pregunta general, una consigna por caso, la plantilla del informe en diez apartados y la rúbrica. Es una sola
-página estática, sin compilación. `netlify.toml` publica esa carpeta en Netlify y `.rscignore` la deja fuera del
-despliegue de Shiny. El contenido real de cada curso no se guarda en este repo: se publica desde una carpeta aparte
-con `npx netlify deploy --prod --dir=<carpeta>`.
+página estática, sin compilación, y `.rscignore` la deja fuera del despliegue de Shiny. El contenido real de cada
+curso no se guarda en este repo: se completa la plantilla en un lugar aparte y se publica como cualquier página
+estática.
 
 ## Uso local
 

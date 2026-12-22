@@ -1,5 +1,0 @@
-# docs/consigna holds a generic template of a static page published on Netlify;
-# the Shiny app itself runs on Posit Connect Cloud. No build step: static HTML.
-[build]
-  publish = "docs/consigna"
-  command = ""
