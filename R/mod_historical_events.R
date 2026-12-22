@@ -1,5 +1,5 @@
 # =============================================================================
-# MODULE: HISTORICAL EVENTS (Tab 5)
+# MODULE: HISTORICAL EVENTS (tab 3)
 # Purpose: Connect macroeconomic data with historical context by overlaying
 #   event markers on time-series charts.
 # =============================================================================

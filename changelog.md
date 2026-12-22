@@ -2,6 +2,22 @@
 
 Notable changes to *Exploring Macroeconomics Through Data*.
 
+## 2026-12-22 (Caso integrador; tab order)
+
+### Changed
+- **"Diagnóstico" is now "🧩 Caso integrador"**, the name the course notes give
+  it. "Diagnóstico" is also a section of the report template, so one name meant
+  two things. The activities say they are numbered as in the notes ("Actividad 1
+  del apunte"), and a line explains that activity 3 is left out because it does
+  not use data.
+- **Tab order: tools first, then activities.** Explorar un país, Comparar
+  países, Acontecimientos históricos, Perfil del país, Explorador global,
+  Correlaciones, then Caso integrador and Desafíos. The navbar and the welcome
+  modal are both drawn from `APP_TABS` (`R/constants.R`), so they keep the same
+  order.
+- `tests/testthat/test-tabs.R`: the order, the new name and its numbering, one
+  panel per tab in `app.R`, and the tabs that Desafíos points to.
+
 ## 2026-12-22 (data table to copy)
 
 ### Added

@@ -16,6 +16,28 @@ OBJECTIVE_GROUPS <- c(
   other          = "Otros indicadores"
 )
 
+# The app's tabs, in menu order: the tools first (one country, several, the
+# world, relations between indicators), then the activities. app.R draws both
+# the navbar and the welcome modal from this list, so they cannot disagree.
+APP_TABS <- list(
+  explore     = c(label = "🔍 Explorar un país",
+                  desc  = "Seguí los indicadores de un país a lo largo del tiempo"),
+  compare     = c(label = "⚖️ Comparar países",
+                  desc  = "Compará las trayectorias de varios países"),
+  events      = c(label = "📅 Acontecimientos históricos",
+                  desc  = "Relacioná los datos con la historia económica"),
+  profile     = c(label = "🕸️ Perfil del país",
+                  desc  = "Objetivos centrales y sostenibilidad en un año"),
+  global      = c(label = "🌍 Explorador global",
+                  desc  = "Gráfico de burbujas animado con todos los países"),
+  correlation = c(label = "📊 Correlaciones",
+                  desc  = "Analizá si dos indicadores se mueven juntos"),
+  integrative = c(label = "🧩 Caso integrador",
+                  desc  = "El caso del apunte con datos reales: ¿cómo está esta economía?"),
+  challenges  = c(label = "🎯 Desafíos",
+                  desc  = "Consignas para investigar con los datos")
+)
+
 # Default year range
 YEAR_MIN <- 1990
 YEAR_MAX <- 2023

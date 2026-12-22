@@ -1,5 +1,5 @@
 # =============================================================================
-# MODULE: GLOBAL EXPLORER (Tab 3)
+# MODULE: GLOBAL EXPLORER (tab 5)
 # Purpose: Animated scatter plot (Gapminder-style) showing cross-country
 #   patterns and how they evolve over time.
 # =============================================================================

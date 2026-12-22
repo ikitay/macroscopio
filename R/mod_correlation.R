@@ -1,5 +1,5 @@
 # =============================================================================
-# MODULE: CORRELATION EXPLORER (Tab 7)
+# MODULE: CORRELATION EXPLORER (tab 6)
 # Purpose: Teach statistical reasoning. Students explore whether two
 #   macroeconomic variables are correlated, how strong that relationship is,
 #   and whether it varies across countries and time periods.

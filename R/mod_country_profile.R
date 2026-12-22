@@ -1,5 +1,5 @@
 # =============================================================================
-# MODULE: COUNTRY PROFILE (Tab 4)
+# MODULE: COUNTRY PROFILE (tab 4)
 # Purpose: Radar chart of the three central objectives for up to 4 countries,
 #   with the fiscal and external balances shown alongside, unscored, as
 #   sustainability information.

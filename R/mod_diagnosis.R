@@ -1,5 +1,5 @@
 # =============================================================================
-# MODULE: ¿CÓMO ESTÁ ESTA ECONOMÍA? (Tab 5)
+# MODULE: CASO INTEGRADOR — ¿CÓMO ESTÁ ESTA ECONOMÍA? (tab 7)
 # Purpose: The reference notes' integrative case ("Caso integrador"), built from
 #   real data. Students pick a country and a year, read each objective's
 #   indicators, and assess the claim "the economy is fine because…" using
@@ -135,7 +135,11 @@ diagnosis_ui <- function(id) {
     card(
       card_header(uiOutput(ns("title"))),
       card_body(
-        tags$h6(style = "color:#1e3a5f; font-weight:700;", "Actividad 1. Identificar"),
+        tags$p(style = "font-size:0.8rem; color:#64748b; margin-bottom:8px;",
+          "Es el caso integrador del apunte ", tags$i("La mirada macroeconómica"),
+          ", con datos reales. Las actividades llevan el número que tienen en el apunte; ",
+          "la 3 (Relacionar) no usa datos y queda fuera."),
+        tags$h6(style = "color:#1e3a5f; font-weight:700;", "Actividad 1 del apunte. Identificar"),
         tags$p(style = "font-size:0.85rem; color:#475569;",
           "Para cada objetivo, mirá sus indicadores y anotá qué muestra el caso. Para la ",
           "sostenibilidad no alcanza con un año: compará con cinco años antes."),
@@ -144,13 +148,13 @@ diagnosis_ui <- function(id) {
     ),
     card(
       card_body(
-        tags$h6(style = "color:#1e3a5f; font-weight:700;", "Actividad 2. Interpretar"),
+        tags$h6(style = "color:#1e3a5f; font-weight:700;", "Actividad 2 del apunte. Interpretar"),
         tags$p(style = "font-size:0.85rem; color:#475569; margin-bottom:4px;",
           "¿Qué resultados parecen favorables? ¿Qué problemas permanecen? ¿Qué información ",
           "del caso permite evaluar la sostenibilidad fiscal y la externa?"),
-        tags$h6(style = "color:#1e3a5f; font-weight:700; margin-top:10px;", "Actividad 4. Evaluar"),
+        tags$h6(style = "color:#1e3a5f; font-weight:700; margin-top:10px;", "Actividad 4 del apunte. Evaluar"),
         uiOutput(ns("claim_box")),
-        tags$h6(style = "color:#1e3a5f; font-weight:700; margin-top:10px;", "Actividad 5. Integrar"),
+        tags$h6(style = "color:#1e3a5f; font-weight:700; margin-top:10px;", "Actividad 5 del apunte. Integrar"),
         tags$p(style = "font-size:0.85rem; color:#475569; margin-bottom:4px;",
           "¿Qué otra información necesitarías para una evaluación más completa? Organizá tu ",
           "respuesta en producción, empleo, precios, situación fiscal y situación externa. ",

@@ -1,5 +1,5 @@
 # =============================================================================
-# MODULE: COMPARE COUNTRIES (Tab 2)
+# MODULE: COMPARE COUNTRIES (tab 2)
 # Purpose: Compare economic trajectories of multiple countries on one chart.
 # Supports raw values and change since a base year: a real GDP index
 # (base year = 100) for GDP growth, percentage-point change for the rest.

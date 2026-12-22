@@ -1,5 +1,5 @@
 # =============================================================================
-# MODULE: DISCOVERY CHALLENGES (Tab 6)
+# MODULE: DISCOVERY CHALLENGES (tab 8)
 # Purpose: Guided inquiry tasks that lead students to discover macroeconomic
 #   patterns, exceptions, and trade-offs through data exploration.
 # =============================================================================

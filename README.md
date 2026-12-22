@@ -113,12 +113,12 @@ R/
   challenges_data.R           # Discovery challenge tasks
   mod_explore_country.R       # Tab 1: Country time series
   mod_compare_countries.R     # Tab 2: Multi-country comparison
-  mod_global_explorer.R       # Tab 3: Gapminder scatter
+  mod_historical_events.R     # Tab 3: Events overlay
   mod_country_profile.R       # Tab 4: Radar chart
-  mod_diagnosis.R             # Diagnosis tab: the notes' integrative case
-  mod_historical_events.R     # Tab 5: Events overlay
-  mod_challenges.R            # Tab 6: Discovery challenges
-  mod_correlation.R           # Tab 7: Correlation explorer
+  mod_global_explorer.R       # Tab 5: Gapminder-style scatter
+  mod_correlation.R           # Tab 6: Correlation explorer
+  mod_diagnosis.R             # Tab 7: Caso integrador, the notes' integrative case
+  mod_challenges.R            # Tab 8: Discovery challenges
 www/
   styles.css                  # Custom styles
 ```

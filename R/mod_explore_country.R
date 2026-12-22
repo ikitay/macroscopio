@@ -1,5 +1,5 @@
 # =============================================================================
-# MODULE: EXPLORE COUNTRY (Tab 1)
+# MODULE: EXPLORE COUNTRY (tab 1)
 # Purpose: Track one country's macroeconomic indicators over time.
 # Key feature: Five synchronized time-series panels with shared x-axis.
 # =============================================================================
