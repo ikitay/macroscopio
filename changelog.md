@@ -2,6 +2,23 @@
 
 Notable changes to *Exploring Macroeconomics Through Data*.
 
+## 2026-12-22 (sources in every tab; rate vs level)
+
+### Fixed
+- **Explorador global, Perfil del país and Correlaciones named no source on
+  hover.** Their points combine two or three indicators; the new
+  `sources_hover()` names the source once when they share it, and
+  "indicator: source" for each when they do not. Every chart a student can
+  download now carries its source on hover.
+- **The test suite failed when shinyWidgets was installed**: the test helper did
+  not attach it, as `app.R` does.
+
+### Added
+- **"Tasa ≠ nivel" note under the main chart of Explorar un país**, shown when
+  GDP growth or inflation is on it, with a link to the "Niveles y tasas" card
+  further down. A rate says how much something changed, not how much there is;
+  the levels were easy to miss below the main chart.
+
 ## 2026-10-26 (static page template)
 
 ### Added

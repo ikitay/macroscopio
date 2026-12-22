@@ -101,11 +101,13 @@ global_explorer_server <- function(id, data) {
       validate(need(input$x_var != input$y_var, "Elegí variables distintas para los ejes X e Y."))
 
       df <- data() %>%
-        filter(year == input$static_year, region %in% input$regions) %>%
+        filter(year == input$static_year, region %in% input$regions)
+      df$src_hover <- sources_hover(df, c(input$x_var, input$y_var))
+      df <- df %>%
         select(country, iso2c, year, region,
                x_val = all_of(input$x_var),
                y_val = all_of(input$y_var),
-               any_of(c("population", CORE_VARS))) %>%
+               any_of(c("population", CORE_VARS)), src_hover) %>%
         filter(!is.na(x_val), !is.na(y_val))
 
       if (nrow(df) == 0) return(df)
@@ -150,7 +152,7 @@ global_explorer_server <- function(id, data) {
         "<b>", df$country, "</b> (", df$year, ")<br>",
         var_label(input$x_var), ": <b>", num_es(df$x_val, 2), " ", var_unit(input$x_var), "</b><br>",
         var_label(input$y_var), ": <b>", num_es(df$y_val, 2), " ", var_unit(input$y_var), "</b><br>",
-        "Región: ", df$region
+        "Región: ", df$region, df$src_hover
       )
       attr(df, "excluded") <- excluded
       df

@@ -496,6 +496,27 @@ source_hover <- function(src) {
          paste0("<br><i>Fuente: ", translate_values(src, SOURCE_NAMES_ES), "</i>"))
 }
 
+# Tooltip line naming the sources of a point drawn from several indicators,
+# one per row of df: one name when they share it, otherwise "indicator: source"
+# for each ("" when none is known)
+sources_hover <- function(df, vars) {
+  vars <- unique(vars)
+  if (nrow(df) == 0) return(character(0))
+  srcs <- vapply(vars, function(v) {
+    s <- var_source(df, v)
+    ifelse(is.na(s) | s == "", NA_character_, translate_values(s, SOURCE_NAMES_ES))
+  }, character(nrow(df)))
+  srcs <- matrix(srcs, nrow = nrow(df))
+  apply(srcs, 1, function(r) {
+    ok <- !is.na(r)
+    if (!any(ok)) return("")
+    u <- unique(r[ok])
+    txt <- if (length(u) == 1) u else
+      paste0(vapply(vars[ok], function(v) VARS[[v]]$short, ""), ": ", r[ok], collapse = "; ")
+    paste0("<br><i>Fuente: ", txt, "</i>")
+  })
+}
+
 # Number with a decimal comma, as written in Argentina: num_es(2.5) -> "2,5"
 num_es <- function(x, digits = 1) {
   ifelse(is.na(x), "s/d",

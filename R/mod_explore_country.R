@@ -95,12 +95,14 @@ explore_country_ui <- function(id) {
       ),
       card_body(
         padding = "0",
-        uiOutput(ns("plot_container"))
+        uiOutput(ns("plot_container")),
+        uiOutput(ns("levels_hint"))
       )
     ),
 
     # ── Levels vs rates ───────────────────────────────────────────────────────
     card(
+      id = ns("levels_card"),
       full_screen = TRUE,
       card_header(tags$span(style = "font-weight:700; color:#1e3a5f;",
                             "Niveles y tasas: IPC e inflación, PBI nominal y PBI real")),
@@ -178,6 +180,20 @@ explore_country_server <- function(id, data) {
     # One panel per indicator, so the chart grows with the number shown
     output$plot_container <- renderUI({
       plotlyOutput(ns("main_plot"), height = paste0(max(300, 115 * length(shown_vars()) + 60), "px"))
+    })
+
+    # Growth and inflation are rates: point to their levels, further down
+    output$levels_hint <- renderUI({
+      if (!any(c("gdp_growth", "inflation") %in% shown_vars())) return(NULL)
+      tags$div(
+        style = paste("font-size:0.85rem; color:#334155; background:#f8fafc;",
+                      "border-top:1px solid #e2e8f0; padding:8px 16px;"),
+        tags$b("Tasa ≠ nivel. "),
+        "El crecimiento del PBI y la inflación dicen cuánto cambió algo cada año, no cuánto ",
+        "hay: un año con +2% puede seguir por debajo de años anteriores. Para ver los niveles ",
+        "(PBI real e índice de precios), bajá a ",
+        tags$a(href = paste0("#", session$ns("levels_card")), "«Niveles y tasas»"), "."
+      )
     })
 
     # ── Summary statistics cards ────────────────────────────────────────────

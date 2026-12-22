@@ -109,9 +109,11 @@ country_profile_server <- function(id, data) {
 
     profile_data <- reactive({
       req(scored_data(), input$countries, input$year)
-      scored_data() %>%
-        filter(iso2c %in% input$countries, year == input$year) %>%
-        select(country, iso2c, all_of(paste0(CENTRAL_VARS, "_score")))
+      df <- scored_data() %>%
+        filter(iso2c %in% input$countries, year == input$year)
+      # The scores are computed from these data, so the tooltip names their sources
+      df$src_hover <- sources_hover(df, CENTRAL_VARS)
+      select(df, country, iso2c, all_of(paste0(CENTRAL_VARS, "_score")), src_hover)
     })
 
     # Fiscal and trade balance in the reference year and five years earlier
@@ -149,7 +151,8 @@ country_profile_server <- function(id, data) {
         closed_r     <- c(vals, vals[1])
         closed_theta <- c(axis_labels, axis_labels[1])
         hover <- paste0(gsub("\n", " ", closed_theta), ": ",
-                        ifelse(is.na(closed_r), "sin datos", paste0(round(closed_r), "/100")))
+                        ifelse(is.na(closed_r), "sin datos", paste0(round(closed_r), "/100")),
+                        df$src_hover[i])
 
         p <- p %>% add_trace(
           r     = closed_r,

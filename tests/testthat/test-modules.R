@@ -8,6 +8,8 @@ test_that("every module UI builds", {
                      correlation_ui)) {
     expect_no_error(htmltools::renderTags(ui_fn("m")))
   }
+  # The hint under the main chart links to this id
+  expect_match(as.character(explore_country_ui("m")), 'id="m-levels_card"', fixed = TRUE)
   expect_no_error(htmltools::renderTags(glossary_modal()))
 })
 
@@ -35,6 +37,12 @@ test_that("Explore Country renders", {
     session$setInputs(show_sustainability = character(0), show_other = character(0))
     expect_equal(shown_vars(), c("gdp_growth", "unemployment", "inflation"))
     render_all_outputs(output, c("summary_cards", "main_plot"))
+    # Rates shown: the hint points to the levels card
+    expect_match(as.character(output$levels_hint$html), "Niveles y tasas")
+    expect_match(as.character(output$levels_hint$html),
+                 paste0('href="#', session$ns("levels_card"), '"'), fixed = TRUE)
+    session$setInputs(show_central = "unemployment")
+    expect_null(output$levels_hint)
   })
 })
 

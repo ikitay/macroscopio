@@ -97,13 +97,15 @@ correlation_server <- function(id, data) {
       req(data(), all_countries(), input$x_var, input$y_var, input$year_range)
       validate(need(input$x_var != input$y_var, "Elegí variables distintas para los ejes X e Y."))
 
-      data() %>%
+      df <- data() %>%
         filter(iso2c %in% all_countries(),
                year >= input$year_range[1],
-               year <= input$year_range[2]) %>%
+               year <= input$year_range[2])
+      df$src_hover <- sources_hover(df, c(input$x_var, input$y_var))
+      df %>%
         select(country, iso2c, year,
                x_val=all_of(input$x_var),
-               y_val=all_of(input$y_var)) %>%
+               y_val=all_of(input$y_var), src_hover) %>%
         filter(!is.na(x_val), !is.na(y_val))
     })
 
@@ -188,7 +190,8 @@ correlation_server <- function(id, data) {
                       line=list(width=1, color="white")),
           text=paste0("<b>",cname,"</b> — ",df_c$year,"<br>",
                       var_label(input$x_var),": ",num_es(df_c$x_val,2)," ",var_unit(input$x_var),"<br>",
-                      var_label(input$y_var),": ",num_es(df_c$y_val,2)," ",var_unit(input$y_var)),
+                      var_label(input$y_var),": ",num_es(df_c$y_val,2)," ",var_unit(input$y_var),
+                      df_c$src_hover),
           hoverinfo="text"
         )
 
