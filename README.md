@@ -1,5 +1,7 @@
 # Exploring Macroeconomics Through Data
 
+[![tests](https://github.com/ikitay/macro-indicators-app/actions/workflows/tests.yml/badge.svg)](https://github.com/ikitay/macro-indicators-app/actions/workflows/tests.yml)
+
 An interactive R Shiny educational application for undergraduate economics students.
 The app's interface is in Spanish (rioplatense) and follows the course notes
 *La mirada macroeconómica: objetivos e indicadores*.
@@ -32,6 +34,10 @@ Rscript tests/testthat.R
 
 The tests load the bundled snapshot, build every tab's UI and render every
 chart and panel with real data, so a change that breaks a tab fails the run.
+
+GitHub Actions runs the same command on every push, on a clean Ubuntu machine
+(`.github/workflows/tests.yml`); the badge at the top shows the last result.
+
 `test-public-content.R` also runs `scripts/public-guard.sh` (see below), which
 needs `sh` and `git`; where `sh` is missing it is skipped.
 
