@@ -48,7 +48,8 @@ DEFAULT_COUNTRY   <- "AR"
 DEFAULT_COUNTRIES <- c("AR", "US", "DE", "CN", "KR", "ZA")   # up to 6 countries
 DEFAULT_PEERS     <- c("AR", "US", "DE", "KR")               # up to 4 countries
 
-# World Bank regions (used for color coding)
+# World Bank regions (used for color coding). Every pair differs by at least 35
+# in CIELAB distance (test-region-colors.R), so the legend tells them apart.
 # (names match the Spanish region names in R/country_names_es.R)
 REGION_COLORS <- c(
   "Asia oriental y Pacífico"        = "#e74c3c",
@@ -56,8 +57,8 @@ REGION_COLORS <- c(
   "América Latina y el Caribe"      = "#f39c12",
   "Medio Oriente y Norte de África" = "#27ae60",
   "América del Norte"               = "#8e44ad",
-  "Asia meridional"                 = "#e67e22",
-  "África subsahariana"             = "#16a085",
+  "Asia meridional"                 = "#bcbd22",
+  "África subsahariana"             = "#8c564b",
   "Otras"                           = "#95a5a6"
 )
 

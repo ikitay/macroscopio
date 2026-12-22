@@ -8,6 +8,10 @@
 GE_SCALES <- c("Todos los países, escala lineal"      = "linear",
                "Sin los valores extremos"              = "trim",
                "Escala logarítmica simétrica"          = "symlog")
+# Starts without the extreme values: on the linear scale one hyperinflation
+# (Venezuela, 2019) flattens every other country into a strip. The note under
+# the scale names the countries left out, so nothing is hidden.
+GE_DEFAULT_SCALE <- "trim"
 
 # Values far outside the bulk of the data: more than k times as far from the median as
 # the 90th percentile of distances is. With k = 10 only differences of orders of
@@ -63,7 +67,7 @@ global_explorer_ui <- function(id) {
       ),
       hr(),
       radioButtons(ns("scale_mode"), "📏 Escala de los ejes",
-        choices = GE_SCALES, selected = "linear"),
+        choices = GE_SCALES, selected = GE_DEFAULT_SCALE),
       uiOutput(ns("scale_note")),
       checkboxInput(ns("log_size"),    "Tamaño en escala logarítmica", value = TRUE),
       checkboxInput(ns("show_labels"), "Rotular los países más grandes", value = TRUE),
@@ -94,7 +98,7 @@ global_explorer_ui <- function(id) {
 global_explorer_server <- function(id, data) {
   moduleServer(id, function(input, output, session) {
 
-    scale_mode <- reactive(if (is.null(input$scale_mode)) "linear" else input$scale_mode)
+    scale_mode <- reactive(if (is.null(input$scale_mode)) GE_DEFAULT_SCALE else input$scale_mode)
 
     plot_data <- reactive({
       req(data(), input$x_var, input$y_var, input$static_year, input$regions)

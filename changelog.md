@@ -2,6 +2,23 @@
 
 Notable changes to *Exploring Macroeconomics Through Data*.
 
+## 2026-12-22 (Global Explorer default; region colors; one-row navbar)
+
+### Changed
+- **Explorador global starts on "Sin los valores extremos"** (`GE_DEFAULT_SCALE`).
+  On the linear scale Venezuela's 2019 inflation (~19.900%) flattened every
+  other country into a strip; the note under the scale names the countries left
+  out.
+- **Region colors**: Asia meridional (`#bcbd22`) and África subsahariana
+  (`#8c564b`) were too close to América Latina and to Medio Oriente in the
+  legend. The closest pair now differs by 40 in CIELAB, up from 17.
+- **Navbar in one row from 1366px wide**: between 992px and 1900px the title,
+  tabs and buttons get a smaller font, padding and gap. Before, it took two rows
+  below 1900px.
+- `tests/testthat/test-region-colors.R`: the minimum distance between region
+  colors and the default scale. The README screenshot of the explorer is
+  updated.
+
 ## 2026-12-22 (README for the portfolio)
 
 ### Changed
