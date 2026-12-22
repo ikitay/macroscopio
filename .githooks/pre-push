@@ -1,0 +1,11 @@
+#!/bin/sh
+# stdin: <local ref> <local sha> <remote ref> <remote sha>, one line per ref
+zero=0000000000000000000000000000000000000000
+guard="$(git rev-parse --show-toplevel)/scripts/public-guard.sh"
+while read -r lref lsha rref rsha; do
+  [ "$lsha" = "$zero" ] && continue                       # deleting a ref
+  if [ "$rsha" = "$zero" ]; then set -- "$lsha" --not --remotes   # new branch
+  else set -- "$rsha..$lsha"; fi
+  sh "$guard" range "$@" || exit 1
+done
+exit 0

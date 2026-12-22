@@ -30,6 +30,23 @@ Rscript tests/testthat.R
 The tests load the bundled snapshot, build every tab's UI and render every
 chart and panel with real data, so a change that breaks a tab fails the run.
 
+## Keeping private content out of this public repo
+
+`scripts/public-guard.sh` blocks e-mail addresses, Netlify and Posit Connect
+addresses, and any term in a private list. The list is one regex per line in
+`.git/info/private-patterns`, which is never versioned (a list in the repo
+would leak what it forbids). Enable the hooks once per clone:
+
+```sh
+git config core.hooksPath .githooks
+# then create .git/info/private-patterns with the terms to keep out
+```
+
+`pre-commit` checks what is staged; `pre-push` checks every commit about to
+leave, including messages, so content added and later deleted is still caught.
+`tests/testthat/test-public-content.R` checks the tracked files. `--no-verify`
+bypasses the hooks, and the private list does not travel with a clone.
+
 ## Static page template
 
 `docs/consigna/index.html` is a generic template (Spanish, placeholders in

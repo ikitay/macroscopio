@@ -14,3 +14,9 @@ Sin decidir (con recomendación).
   o la carpeta del curso, desplegada con `npx netlify deploy --prod --dir=...`.
 - **Qué hacer con el repo viejo** (historial con datos del curso): archivarlo como
   privado o borrarlo después de publicar el nuevo.
+- **Completar la lista privada** `.git/info/private-patterns` con los nombres del
+  curso, la institución, el docente y los estudiantes (hoy solo tiene dos
+  términos). Recomendado: hacerlo en cada clon donde se trabaje.
+- **Respaldo del lado del servidor.** Los hooks locales se saltan con
+  `--no-verify`. Una GitHub Action con la lista en un secret avisaría después del
+  push, pero no lo impide. Recomendado: no hacerlo por ahora.
