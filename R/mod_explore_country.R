@@ -100,6 +100,26 @@ explore_country_ui <- function(id) {
       )
     ),
 
+    # ── Data table, to copy ───────────────────────────────────────────────────
+    card(
+      id = ns("table_card"),
+      full_screen = TRUE,
+      card_header(
+        class = "d-flex justify-content-between align-items-center",
+        tags$span(style = "font-weight:700; color:#1e3a5f;", "Tabla de datos"),
+        tags$button(type = "button", class = "btn btn-sm btn-outline-primary",
+                    onclick = sprintf("copyDataTable('%s', this)", ns("table_box")),
+                    "📋 Copiar tabla")
+      ),
+      card_body(
+        tags$p(style = "font-size:0.82rem; color:#64748b; margin:0;",
+               "Los indicadores y años del gráfico, una fila por año, con un decimal. ",
+               "«Copiar tabla» la copia con su fuente: en un documento se pega como tabla; ",
+               "en una planilla, cada valor en su celda."),
+        tags$div(id = ns("table_box"), class = "data-copy-box", uiOutput(ns("data_table")))
+      )
+    ),
+
     # ── Levels vs rates ───────────────────────────────────────────────────────
     card(
       id = ns("levels_card"),
@@ -193,6 +213,20 @@ explore_country_server <- function(id, data) {
         "hay: un año con +2% puede seguir por debajo de años anteriores. Para ver los niveles ",
         "(PBI real e índice de precios), bajá a ",
         tags$a(href = paste0("#", session$ns("levels_card")), "«Niveles y tasas»"), "."
+      )
+    })
+
+    # ── Data table ──────────────────────────────────────────────────────────
+    output$data_table <- renderUI({
+      req(country_data())
+      validate(need(length(shown_vars()) > 0, "Elegí al menos un indicador."))
+      df <- country_data()
+      country_name <- df$country[1]
+      tagList(
+        tags$p(class = "data-copy-caption",
+               tags$b(paste0(country_name, ", ", min(df$year), "–", max(df$year)))),
+        data_table_html(df, shown_vars()),
+        tags$p(class = "data-copy-source", data_sources_text(df, shown_vars()))
       )
     })
 
@@ -428,6 +462,52 @@ explore_country_server <- function(id, data) {
         "</b>, mientras el índice de precios se multiplicó por <b>", num_es(p / 100, 2), "</b>.")))
     })
   })
+}
+
+# The data table: one row per year, one column per indicator (its label carries
+# the unit), values with `digits` decimals and "s/d" where there is no value
+data_table_html <- function(df, vars, digits = 1) {
+  cell <- "padding:2px 8px; border:1px solid #e2e8f0;"
+  tags$table(
+    class = "table table-sm data-copy-table",
+    tags$thead(tags$tr(
+      tags$th(style = cell, "Año"),
+      lapply(vars, function(v) tags$th(style = cell, var_label(v)))
+    )),
+    tags$tbody(lapply(seq_len(nrow(df)), function(i) tags$tr(
+      tags$td(style = cell, df$year[i]),
+      lapply(vars, function(v) tags$td(style = paste(cell, "text-align:right;"),
+                                       num_es(df[[v]][i], digits)))
+    )))
+  )
+}
+
+# The table's source line: for each indicator, who publishes it and its code,
+# with the years of each source when it changes within the period; then the
+# date of the app's data
+data_sources_text <- function(df, vars) {
+  one <- function(v) {
+    src <- var_source(df, v)
+    has <- !is.na(src)
+    if (!any(has)) return(paste0(var_label(v), ": sin datos en el período"))
+    yrs <- df$year[has]; src <- src[has]
+    runs <- rle(src)
+    ends <- cumsum(runs$lengths); starts <- ends - runs$lengths + 1
+    parts <- vapply(seq_along(runs$values), function(k) {
+      s <- runs$values[k]
+      code <- source_code(v, s)
+      txt <- paste0(translate_values(s, SOURCE_NAMES_ES), if (!is.na(code)) paste0(", ", code))
+      if (length(runs$values) > 1) {
+        y0 <- yrs[starts[k]]; y1 <- yrs[ends[k]]
+        txt <- paste0(txt, " (", if (y0 == y1) y0 else paste0(y0, "–", y1), ")")
+      }
+      txt
+    }, "")
+    paste0(var_label(v), ": ", paste(parts, collapse = "; "))
+  }
+  version <- if (!is.na(SNAPSHOT_DATE))
+    paste0(" Datos de la app, versión del ", format(SNAPSHOT_DATE, "%d/%m/%Y"), ".") else ""
+  paste0("Fuente: ", paste(vapply(vars, one, ""), collapse = ". "), ".", version)
 }
 
 # Helper: format a statistic value for display

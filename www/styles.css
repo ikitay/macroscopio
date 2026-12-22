@@ -189,3 +189,10 @@ h4, h5, h6 { font-weight: 700; }
 /* ── Animation ─────────────────────────────────────────────────────────────── */
 @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
 .card { animation: fadeIn 0.25s ease; }
+
+/* ── Data table to copy (Explorar un país) ─────────────────────────────── */
+.data-copy-box { overflow-x: auto; }
+.data-copy-caption { margin: 6px 0 4px; font-size: 0.9rem; color: #1e3a5f; }
+.data-copy-table { font-size: 0.82rem; width: auto; margin-bottom: 6px; }
+.data-copy-table th { background: #f1f5f9; font-weight: 600; vertical-align: bottom; max-width: 150px; }
+.data-copy-source { font-size: 0.78rem; color: #475569; margin: 0; }

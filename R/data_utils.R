@@ -490,6 +490,29 @@ SOURCE_NAMES_ES <- c(
   "Median of provincial CPIs"  = "Mediana de IPC provinciales"
 )
 
+# Indicator code of a series at a given source, for citations: inflation and
+# fiscal balance mix sources, so their code depends on the row (NA for the
+# Argentine CPIs, which have none)
+SOURCE_CODES <- list(
+  inflation      = c("World Bank WDI" = "FP.CPI.TOTL.ZG", "IMF World Economic Outlook" = "PCPIPCH"),
+  fiscal_balance = c("World Bank WDI" = "GC.NLD.TOTL.GD.ZS", "IMF World Economic Outlook" = "GGXCNL_NGDP")
+)
+source_code <- function(v, src) {
+  if (src %in% c("INDEC official CPI", "Median of provincial CPIs")) return(NA_character_)
+  by_source <- SOURCE_CODES[[v]]
+  if (!is.null(by_source) && src %in% names(by_source)) return(unname(by_source[[src]]))
+  meta <- if (v %in% names(VARS)) VARS[[v]] else EXTRA_SERIES[[v]]
+  if (is.null(meta)) NA_character_ else meta$code
+}
+
+# Date of the bundled data (data/wdi_snapshot_meta.txt), read once when this
+# file is sourced from the app root; NA when unknown
+SNAPSHOT_DATE <- local({
+  f <- file.path(dirname(WDI_SNAPSHOT_PATH), "wdi_snapshot_meta.txt")
+  l <- if (file.exists(f)) grep("^Generated:", readLines(f, warn = FALSE), value = TRUE) else character(0)
+  if (length(l)) as.Date(substr(sub("^Generated: *", "", l[1]), 1, 10)) else as.Date(NA)
+})
+
 # Tooltip line naming the data source ("" when unknown)
 source_hover <- function(src) {
   ifelse(is.na(src) | src == "", "",

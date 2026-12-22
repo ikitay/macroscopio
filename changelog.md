@@ -2,6 +2,21 @@
 
 Notable changes to *Exploring Macroeconomics Through Data*.
 
+## 2026-12-22 (data table to copy)
+
+### Added
+- **"Tabla de datos" card in Explorar un país**: the country, years and
+  indicators of the chart as a table, one row per year and one column per
+  indicator (unit in the header), one decimal, "s/d" where there is no value.
+  Below it, the source of each indicator with its code, and the years of each
+  source when it changes within the period (e.g. Argentina's inflation), plus the
+  date of the app's data.
+- **"Copiar tabla" button** (`www/copy_table.js`): copies the table as HTML, so a
+  document pastes a table, and as tab-separated text, so a spreadsheet pastes one
+  value per cell. Where the Clipboard API is blocked it falls back to selecting
+  and copying.
+- `tests/testthat/test-data-table.R`.
+
 ## 2026-12-22 (sources in every tab; rate vs level)
 
 ### Fixed

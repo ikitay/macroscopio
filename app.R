@@ -198,6 +198,7 @@ ui <- tagList(
     if (!is.null(IDLE_TIMEOUT_MINUTES))
       tags$meta(name = "idle-timeout-minutes", content = IDLE_TIMEOUT_MINUTES),
     tags$script(src = "idle_timeout.js"),
+    tags$script(src = "copy_table.js"),
     tags$meta(name="viewport", content="width=device-width, initial-scale=1")
   ),
   page_navbar(
