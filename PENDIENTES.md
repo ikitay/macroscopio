@@ -2,9 +2,11 @@
 
 Sin decidir (con recomendación).
 
-- **Correr la suite de tests** (`Rscript tests/testthat.R`) en una máquina con
-  `testthat`, `shiny`, `bslib`, `plotly` y `WDI`. Al crear este repo solo se
-  verificó que los archivos R parsean. Recomendado: correrla antes de publicar.
+- **Una falla de test que ya existía.** `Rscript tests/testthat.R` da 788 pasan, 1
+  falla, igual en el repo anterior. El error sale de `plotly:::map_size` al
+  renderizar un gráfico del test `test-global-scales.R` (línea 30), con plotly
+  4.12.0 y R 4.5.3. Sin diagnosticar si es de la versión de plotly o del código.
+  Recomendado: investigarlo antes de depender de la suite en CI.
 - **Publicar el repo nuevo en GitHub** y redesplegar la app en Posit Connect Cloud
   desde él. La URL de la app cambia con el repo; hay que actualizarla en la
   página real. Recomendado: nombre de repo genérico.
