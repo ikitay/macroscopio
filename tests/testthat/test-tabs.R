@@ -37,3 +37,12 @@ test_that("the tabs that Desafíos points to exist", {
   expect_gt(length(named), 0)
   for (t in named) expect_true(t %in% labels, info = t)
 })
+
+test_that("the app has one name, drawn from APP_NAME and APP_SUBTITLE", {
+  expect_identical(APP_NAME, "Macroscopio")
+  expect_identical(APP_SUBTITLE, "La macroeconomía en datos")
+  src <- paste(readLines(file.path(app_root, "app.R"), encoding = "UTF-8"), collapse = "\n")
+  expect_false(grepl("a través de los datos", src, fixed = TRUE))
+  expect_match(src, 'paste("📊", APP_NAME)', fixed = TRUE)
+  expect_match(src, "window_title   = paste(APP_NAME", fixed = TRUE)
+})

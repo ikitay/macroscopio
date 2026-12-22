@@ -1,6 +1,16 @@
 # Changelog
 
-Notable changes to *Exploring Macroeconomics Through Data*.
+Notable changes to *Macroscopio — La macroeconomía en datos*.
+
+## 2026-12-22 (Macroscopio)
+
+### Changed
+- **The app is named "Macroscopio"**, with "La macroeconomía en datos" as its
+  subtitle (`APP_NAME`, `APP_SUBTITLE` in `R/constants.R`): navbar, welcome
+  modal and browser tab. Before, the app had three names. The repository is
+  renamed `ikitay/macroscopio`; GitHub redirects the old address.
+- The shorter title lets the navbar fit one row from 1280px. README screenshots
+  retaken.
 
 ## 2026-12-22 (Global Explorer default; region colors; one-row navbar)
 

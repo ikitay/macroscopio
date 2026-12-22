@@ -2081,16 +2081,16 @@
   },
   "files": {
     "app.R": {
-      "checksum": "f563ee124985d0e3d8db5c74d9a7a5a7"
+      "checksum": "1f19b1faa7b436707a9b31dcc68b5bbd"
     },
     "changelog.md": {
-      "checksum": "894b052f47de63546b75bb7022784f82"
+      "checksum": "423d2c8d771f7f66de85d95825c85b2a"
     },
     "data/.gitkeep": {
       "checksum": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "data/README.md": {
-      "checksum": "babbe7377eb0bbcf2117cd00f880ae42"
+      "checksum": "cb1f068bec42a4570f94dc571ac27458"
     },
     "data/wdi_snapshot.csv": {
       "checksum": "344a069aac75e433283ad7ed81710b92"
@@ -2108,7 +2108,7 @@
       "checksum": "8153b81faeab81e6b5a8edb6223cb7ea"
     },
     "R/constants.R": {
-      "checksum": "26ea6a8db2db12cbbaad7cc0c0d9804b"
+      "checksum": "aa11cc32ec8ccbfaea4a22e76a1930af"
     },
     "R/country_names_es.R": {
       "checksum": "ea7666def367b99ac43beffccc7525cf"
@@ -2153,7 +2153,7 @@
       "checksum": "cb4ab1bdff316487486c32c0fe665dfd"
     },
     "README.md": {
-      "checksum": "373384f94ea81e6f1013091a65b585d5"
+      "checksum": "e2ad162cf99b590eb7ea5f07e07f86ce"
     },
     "www/copy_table.js": {
       "checksum": "d20fcc87b2411007b8ddd9edb2e02b5a"
@@ -2162,7 +2162,7 @@
       "checksum": "498712b549ba6d7baa7b63e5e7775ba0"
     },
     "www/styles.css": {
-      "checksum": "82478e7aa189bb37dde3a2f67b27b8cd"
+      "checksum": "6a849e5904faa32dccf839e4da09ed37"
     }
   },
   "users": null

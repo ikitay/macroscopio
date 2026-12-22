@@ -9,6 +9,10 @@ CORE_VARS <- c("gdp_growth", "unemployment", "inflation",
                "fiscal_balance", "public_debt", "trade_balance", "current_account",
                "fdi_inflows", "employment")
 
+# The app's name and subtitle: navbar, welcome modal and browser tab
+APP_NAME     <- "Macroscopio"
+APP_SUBTITLE <- "La macroeconomía en datos"
+
 # The two kinds of macroeconomic objectives, each with the question it answers
 OBJECTIVE_GROUPS <- c(
   central        = "Objetivos centrales: ¿qué está ocurriendo?",

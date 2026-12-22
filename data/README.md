@@ -20,7 +20,7 @@ Rscript scripts/prepare_wdi_snapshot.R
 Or inside RStudio:
 
 ```r
-setwd("path/to/macro_app")
+setwd("path/to/macroscopio")
 source("scripts/prepare_wdi_snapshot.R")
 ```
 

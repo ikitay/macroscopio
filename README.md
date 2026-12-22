@@ -1,6 +1,8 @@
-# La macroeconomía en datos
+# Macroscopio
 
-[![tests](https://github.com/ikitay/macro-indicators-app/actions/workflows/tests.yml/badge.svg)](https://github.com/ikitay/macro-indicators-app/actions/workflows/tests.yml)
+**La macroeconomía en datos.**
+
+[![tests](https://github.com/ikitay/macroscopio/actions/workflows/tests.yml/badge.svg)](https://github.com/ikitay/macroscopio/actions/workflows/tests.yml)
 ![R](https://img.shields.io/badge/R-Shiny-276DC3?logo=r&logoColor=white)
 ![Licencia](https://img.shields.io/badge/licencia-GPL--3.0-blue)
 

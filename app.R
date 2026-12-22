@@ -1,5 +1,5 @@
 # =============================================================================
-# LA MACROECONOMÍA A TRAVÉS DE LOS DATOS (Exploring Macroeconomics Through Data)
+# MACROSCOPIO — La macroeconomía en datos
 # An Interactive Educational R Shiny Application
 # =============================================================================
 
@@ -77,7 +77,9 @@ welcome_modal <- function() {
       style = "text-align:center; padding:10px 0 6px;",
       tags$div(style = "font-size:2.8rem;", "📊"),
       tags$h3(style = "color:#1e3a5f; font-weight:700; margin:8px 0 4px;",
-              "La macroeconomía a través de los datos"),
+              APP_NAME),
+      tags$p(style = "color:#1e3a5f; font-size:1.1rem; font-weight:600; margin:0 0 6px;",
+             APP_SUBTITLE),
       tags$p(style = "color:#555; font-size:1rem;",
              "Un entorno para aprender macroeconomía explorando datos reales")
     ),
@@ -197,10 +199,10 @@ ui <- tagList(
   page_navbar(
     title = tags$span(
       style = "font-weight:700; letter-spacing:0.3px; font-size:1.1rem;",
-      "📊 La macroeconomía en datos"
+      paste("📊", APP_NAME)
     ),
     theme          = app_theme,
-    window_title   = "La macroeconomía a través de los datos",
+    window_title   = paste(APP_NAME, "·", APP_SUBTITLE),
     navbar_options = navbar_options(
       theme = "dark"
     ),

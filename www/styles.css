@@ -1,5 +1,5 @@
 /* =============================================================================
-   EXPLORING MACROECONOMICS THROUGH DATA — Custom Stylesheet
+   MACROSCOPIO — Custom Stylesheet
    ============================================================================= */
 
 /* ── Base & Typography ─────────────────────────────────────────────────────── */
@@ -39,7 +39,7 @@ h4, h5, h6 { font-weight: 700; }
 
 /* Below 1900px the eight tabs and the title do not fit in one row at the
    size above; between Bootstrap's collapse point (992px) and 1900px they get
-   a smaller font, padding and gap: one row from 1366px (two below). */
+   a smaller font, padding and gap: one row from 1280px (two below). */
 @media (min-width: 992px) and (max-width: 1899.98px) {
   .navbar { padding: 0 8px !important; }
   .navbar-brand > span { font-size: 0.86rem !important; letter-spacing: 0 !important; }
