@@ -209,7 +209,7 @@ global_explorer_server <- function(id, data) {
           data = lbl_df, x = ~x_plot, y = ~y_plot,
           type = "scatter", mode = "text", text = ~iso2c,
           textfont = list(size = 9, color = "#334155"),
-          hoverinfo = "none", showlegend = FALSE
+          hoverinfo = "none", showlegend = FALSE, inherit = FALSE
         )
       }
 

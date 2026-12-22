@@ -14,6 +14,7 @@ suppressPackageStartupMessages({
   library(dplyr)
   library(tidyr)
   library(cachem)
+  if (requireNamespace("shinyWidgets", quietly = TRUE)) library(shinyWidgets)
 })
 
 app_root <- normalizePath(file.path(testthat::test_path(), "..", ".."))
