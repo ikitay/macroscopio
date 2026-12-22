@@ -17,11 +17,14 @@ shiny::runApp(".")
 
 ## Tests
 
+The tests need the packages from Quick Start plus `testthat`:
+
 ```r
 install.packages("testthat")
 ```
 
-Run from the app root:
+Run from the app root (`Rscript` must be on the `PATH`; on Windows it is in
+`C:\Program Files\R\R-<version>\bin`):
 
 ```sh
 Rscript tests/testthat.R
@@ -29,6 +32,8 @@ Rscript tests/testthat.R
 
 The tests load the bundled snapshot, build every tab's UI and render every
 chart and panel with real data, so a change that breaks a tab fails the run.
+`test-public-content.R` also runs `scripts/public-guard.sh` (see below), which
+needs `sh` and `git`; where `sh` is missing it is skipped.
 
 ## Keeping private content out of this public repo
 
